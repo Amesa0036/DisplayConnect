@@ -1,4 +1,4 @@
-name: Generate new v3 app42 only
+name: Generate new v3 app43 only
 on:
   workflow_dispatch:
 permissions:
@@ -16,7 +16,7 @@ jobs:
         run: |
           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
           test -f control/4-touch-recovery2-inputs.json.gz
-          ls control/*overlay-app40.json control/7-overlay-app42.json
+          ls control/*overlay-app40.json control/7-overlay-app43.json control/8-overlay-app43b.json
       - uses: actions/checkout@v4
         with:
           ref: 23275abcdffee840c1f23d008963fb67e650089d
@@ -39,7 +39,7 @@ jobs:
           import base64,gzip,json,shutil,hashlib
           files=json.loads(gzip.decompress(Path('control/4-touch-recovery2-inputs.json.gz').read_bytes()))
           ov=sorted(Path('control').glob('*overlay-app40.json'));assert len(ov)==1,ov
-          over={**json.loads(Path('control/7-overlay-app38.json').read_text()),**json.loads(Path('control/7-overlay-app39.json').read_text()),**json.loads(ov[0].read_text()),**json.loads(Path('control/7-overlay-app42.json').read_text())};P='app/src/main/java/com/example/displayconnect/network/';Q='app/src/test/java/com/example/displayconnect/network/';newf={P+'FirmwareVersionOrder.kt',Q+'UseChannelPolicyTest.kt',Q+'FirmwareVersionOrderTest.kt',Q+'NewV3PolicyTest.kt',Q+'OtaTrialLogTest.kt',P+'PostUsbBootConfirmation.kt',P+'BoardBattery.kt',Q+'BoardBatteryTest.kt',Q+'PostUsbBootConfirmationTest.kt'};assert set(over)-set(files)<=newf and len(over)==23 and newf<=set(over),sorted(over)
+          over={**json.loads(Path('control/7-overlay-app38.json').read_text()),**json.loads(Path('control/7-overlay-app39.json').read_text()),**json.loads(ov[0].read_text()),**json.loads(Path('control/7-overlay-app43.json').read_text()),**json.loads(Path('control/8-overlay-app43b.json').read_text())};P='app/src/main/java/com/example/displayconnect/network/';Q='app/src/test/java/com/example/displayconnect/network/';R='app/src/main/res/drawable-nodpi/';U=P.replace('network/','ui/');newf={U+'theme/ThemePrefs.kt',U+'components/ThemeColorCard.kt',R+'hecate_icon_fg.png',R+'hecate_icon_mono.png',P+'FirmwareVersionOrder.kt',Q+'UseChannelPolicyTest.kt',Q+'FirmwareVersionOrderTest.kt',Q+'NewV3PolicyTest.kt',Q+'OtaTrialLogTest.kt',P+'PostUsbBootConfirmation.kt',P+'BoardBattery.kt',Q+'BoardBatteryTest.kt',Q+'PostUsbBootConfirmationTest.kt'};assert set(over)-set(files)<=newf and len(over)==36 and newf<=set(over),sorted(over)
           files.update(over)
           for path,value in files.items():
            if path.startswith('__fixtures/'): out=Path('fixtures')/path.removeprefix('__fixtures/')
@@ -112,7 +112,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: hecate-aid-app42
+          name: hecate-aid-app43
           path: verified-pair/
           if-no-files-found: error
           retention-days: 1
